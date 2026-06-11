@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "browsingHistory": { "type": "array", "items": { "type": "string" } },
+        "wishlist": { "type": "array", "items": { "type": "string" } },
+        "budgetPreference": { "type": "number" },
+        "favoriteBrands": { "type": "array", "items": { "type": "string" } },
+        "searchHistory": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "E-commerce product listing.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "brand": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "ratings": { "type": "number" },
+        "reviewsCount": { "type": "integer" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "specifications": { "type": "object" },
+        "stock": { "type": "integer" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" }
+      },
+      "required": ["name", "category", "price", "images"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "paid"] },
+        "address": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "total", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User review for a product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "sentiment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "rating", "comment"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "User's active shopping cart.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "TrackedProduct": {
+      "title": "Tracked Product Scan",
+      "description": "A user-configured threshold target price scanner.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "currentPrice": { "type": "number" },
+        "targetPrice": { "type": "number" },
+        "trackingStatus": { "type": "string", "enum": ["active", "reached", "disabled"] },
+        "image": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "currentPrice", "targetPrice", "trackingStatus"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/users/{userId}/tracked_products/{trackedId}": {
+      "schema": "TrackedProduct",
+      "description": "User tracked target prices for alerts"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Product catalog"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Order records"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Product reviews"
+    },
+    "/carts/{userId}": {
+      "schema": "Cart",
+      "description": "Session carts"
+    }
+  }
+}

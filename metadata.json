@@ -1,0 +1,13 @@
+{
+  "name": "DealAgent – AI Shopping Agent",
+  "description": "AI Shopping Agent powered by Gemini and MongoDB. Real-time deal optimization, expert recommendations, and personalized budget-focused shopping plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API",
+    "AI Chatbot",
+    "Product Recommendations",
+    "Price Comparison",
+    "Admin Dashboard",
+    "E-commerce System"
+  ]
+}
